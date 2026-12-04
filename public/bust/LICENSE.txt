@@ -1,0 +1,22 @@
+3D 模型来源与授权
+==================
+
+文件：david-bust.glb（本目录）
+
+内容：米开朗基罗《大卫》头部/胸像的 1899 年石膏翻模三维扫描
+（Beckett number 756），经 RapidCompact 优化并转为 GLB。
+
+来源：Zenodo record 22010411
+      https://zenodo.org/records/22010411
+      原始数据来源：SMK - Statens Museum for Kunst（丹麦国家美术馆）
+      https://www.myminifactory.com/object/3d-print-head-of-michelangelo-s-david-52645
+
+授权：CC0 1.0 Universal（Public Domain Dedication）
+      https://creativecommons.org/publicdomain/zero/1.0/
+      该作品以 CC0 奉献，可自由复制、修改、分发，包括商业用途，无需署名。
+
+本地处理：
+- 替换材质为中性石膏色（保留法线贴图），用于半调网点渲染
+- 未修改原始几何数据
+
+静态兜底图 david-bust.webp 由该模型渲染生成，同样适用 CC0。

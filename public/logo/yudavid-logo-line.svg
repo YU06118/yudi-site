@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="余地 YUDAVID 标志 · 线稿版">
+  <title>余地 YUDAVID · 线稿版</title>
+  <g fill="none" stroke="#1B1B1F" stroke-width="1.5" stroke-linecap="square">
+    <line x1="16" y1="16" x2="86" y2="16"/>
+    <line x1="16" y1="16" x2="16" y2="104"/>
+    <line x1="16" y1="104" x2="104" y2="104"/>
+    <line x1="104" y1="104" x2="104" y2="34"/>
+  </g>
+  <!-- 线稿版：印点仅描边不填色，保持线宽 1.5pt -->
+  <rect x="94" y="6" width="10" height="10" fill="none" stroke="#1B1B1F" stroke-width="1.5"/>
+</svg>

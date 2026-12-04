@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yudi.example.com/</loc><lastmod>2026-11-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://yudi.example.com/study/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/code/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/campus/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/journal/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/identity/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/about/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/lab/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://yudi.example.com/archive/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://yudi.example.com/journal/first-network-topology/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://yudi.example.com/journal/why-i-read-sci-fi/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://yudi.example.com/journal/building-this-site/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://yudi.example.com/journal/first-month-at-college/</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://yudi.example.com/code/snippet/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/code/snake/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/code/cli-ledger/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/code/personal-site/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/code/pta-practice/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/code/hcia-lab/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/three-body/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/ball-lightning/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/foundation/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/2001-space-odyssey/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/dune/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://yudi.example.com/reading/the-martian/</loc><lastmod>2026-11-25</lastmod></url>
+</urlset>

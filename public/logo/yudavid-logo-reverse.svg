@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="余地 YUDAVID 标志 · 反白版">
+  <title>余地 YUDAVID · 反白版（用于墨底）</title>
+  <g fill="none" stroke="#F6F4EF" stroke-width="1.5" stroke-linecap="square">
+    <line x1="16" y1="16" x2="86" y2="16"/>
+    <line x1="16" y1="16" x2="16" y2="104"/>
+    <line x1="16" y1="104" x2="104" y2="104"/>
+    <line x1="104" y1="104" x2="104" y2="34"/>
+  </g>
+  <rect x="94" y="6" width="10" height="10" fill="#9C8464"/>
+</svg>
