@@ -1,59 +1,86 @@
-/**
- * 关于页眼睛入侵效果 · 半调网点渲染器（v5.4 · 叠字修正版）
- *
- * 与 asciiEye.ts（图版内 ASCII 眼睛）完全独立：本渲染器不铺任何底色，
- * 只在纸色页面上落下墨色 / 古铜 / 橄榄绿网点，瞳孔是唯一的黑色焦点，
- * 红色只作为极小面积的高光点缀。
- *
- * 坐标口径：一律以 1200×640 的画布为单位。虹膜锚点 (IRIS_CX, IRIS_CY) 对准
- * 正文首字「我」的字形中心，虹膜上方的墨云（spill）弥散到报头与
- * 「09 / About」编号、「关于与联系」标题字形上，形成真正的叠字入侵。
- */
-
 const TAU = Math.PI * 2
 
-export const intrusionEyeGeometry = { width: 1200, height: 640 } as const
+export const intrusionEyeGeometry = { width: 1200, height: 700 } as const
 
-const W = intrusionEyeGeometry.width
-const H = intrusionEyeGeometry.height
+export type RgbColor = readonly [number, number, number]
 
-/** 网点栅格：横向 6px、纵向 8px，粒度和站内半调图版的网点接近。 */
-const CELL_W = 6
-const CELL_H = 8
+export type EyePalette = {
+  ink: RgbColor
+  bronze: RgbColor
+  olive: RgbColor
+  pupil: RgbColor
+  ember: RgbColor
+}
 
-/** 虹膜锚点：与正文首字「我」的字形中心对齐（由 DOM 实测映射到画布单位）。 */
-const IRIS_CX = 239
-const IRIS_CY = 350
-const IRIS_R = 145
-const PUPIL_RATIO = 0.15
+const CANVAS_WIDTH = intrusionEyeGeometry.width
+const CANVAS_HEIGHT = intrusionEyeGeometry.height
 
-/** 默认视线：瞳孔正对「我」，跟随光标时只在其附近微移。 */
-const GAZE_BASE_X = 0
-const GAZE_BASE_Y = 0
+const HALFTONE_CELL = 5
+const HALFTONE_DOT_BASE = 2.62
 
-const LIMBAL_INNER = 0.80
+const IRIS_CENTER_X = 960
+const IRIS_CENTER_Y = 300
+const IRIS_RADIUS = 185
+const PUPIL_RADIUS_RATIO = 0.34
+const LIMBAL_RING_INNER_RATIO = 0.84
 
-/** 虹膜上方墨云：竖向衰减尺度 / 横向扩散尺度 / 强度 / 衰减指数。 */
-const SPILL_UP = 320
-const SPILL_X = 840
-const SPILL_GAIN = 1.02
-const SPILL_POWER = 1.7
+const IRIS_TEXTURE_BASE = 0.52
+const IRIS_TEXTURE_GAIN = 0.36
+const SPILL_BASE_GAIN = 0.4
+const SPILL_UPWARD_GAIN = 0.52
+const SPILL_DECAY = 3.6
 
-const BLEED_GAIN = 0.13
-const BLEED_DECAY = 3
+const LEFT_CUTOFF = 430
+const LEFT_CUTOFF_SPAN = 170
+const TOP_FADE_SPAN = 26
+const BOTTOM_FADE_SPAN = 96
 
-const DOT_BASE = 2.92
-const PUPIL_DOT_BASE = 3.05
+const UPPER_LID_CURVE = {
+  start: { x: 682.5, y: 340.7 },
+  controlA: { x: 747.3, y: 50 },
+  controlB: { x: 1117.3, y: 60 },
+  end: { x: 1246.8, y: 290 },
+} as const
 
-const INK: readonly [number, number, number] = [68, 50, 53]
-const BRONZE: readonly [number, number, number] = [156, 132, 100]
-const OLIVE: readonly [number, number, number] = [73, 102, 49]
-const PUPIL: readonly [number, number, number] = [21, 16, 15]
-const EMBER: readonly [number, number, number] = [168, 58, 40]
+const LOWER_LID_CURVE = {
+  start: { x: 682.5, y: 340.7 },
+  controlA: { x: 900, y: 546 },
+  controlB: { x: 1120, y: 520 },
+  end: { x: 1210, y: 344 },
+} as const
 
-const GHOST_OFFSET_X = 22
-const GHOST_OFFSET_Y = -12
-const GHOST_STRENGTH = 0.17
+const HIGHLIGHT_CENTER = { x: 893, y: 224 }
+const HIGHLIGHT_RADIUS_X = 34
+const HIGHLIGHT_RADIUS_Y = 23
+const HIGHLIGHT_TILT = -0.38
+
+const UPPER_LID_STEPS = 300
+const UPPER_LID_MAX_RADIUS = 4.1
+const UPPER_LID_MAX_ALPHA = 0.82
+const LOWER_LID_STEPS = 220
+const LOWER_LID_MAX_RADIUS = 2.3
+const LOWER_LID_MAX_ALPHA = 0.3
+
+const EMBER_SPECKS = [
+  { angle: -2.35, distance: 0.95, radius: 3.1, alpha: 0.5 },
+  { angle: -2.05, distance: 1.06, radius: 2.4, alpha: 0.44 },
+  { angle: -2.6, distance: 1.02, radius: 2.1, alpha: 0.4 },
+  { angle: -1.82, distance: 1.08, radius: 1.9, alpha: 0.34 },
+] as const
+
+type LidCurve = {
+  start: { x: number; y: number }
+  controlA: { x: number; y: number }
+  controlB: { x: number; y: number }
+  end: { x: number; y: number }
+}
+
+type LidPaintOptions = {
+  maxRadius: number
+  maxAlpha: number
+  steps: number
+  color: RgbColor
+}
 
 function clamp01(value: number): number {
   if (value < 0) return 0
@@ -62,227 +89,251 @@ function clamp01(value: number): number {
 }
 
 function smooth01(value: number): number {
-  const v = clamp01(value)
-  return v * v * (3 - 2 * v)
+  const clamped = clamp01(value)
+  return clamped * clamped * (3 - 2 * clamped)
 }
 
-/** 稳定的哈希噪声，保证同一格网点每帧位置一致（不抖成噪点）。 */
-function hash(col: number, row: number): number {
-  let h = col * 374761393 + row * 668265263
-  h = (h ^ (h >>> 13)) * 1274126177
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967295
+function stableNoise(first: number, second: number): number {
+  let value = first * 374761393 + second * 668265263
+  value = (value ^ (value >>> 13)) * 1274126177
+  return ((value ^ (value >>> 16)) >>> 0) / 4294967295
+}
+
+function cubicPoint(curve: LidCurve, position: number): { x: number; y: number } {
+  const inverse = 1 - position
+  const weightStart = inverse * inverse * inverse
+  const weightControlA = 3 * inverse * inverse * position
+  const weightControlB = 3 * inverse * position * position
+  const weightEnd = position * position * position
+  return {
+    x:
+      weightStart * curve.start.x +
+      weightControlA * curve.controlA.x +
+      weightControlB * curve.controlB.x +
+      weightEnd * curve.end.x,
+    y:
+      weightStart * curve.start.y +
+      weightControlA * curve.controlA.y +
+      weightControlB * curve.controlB.y +
+      weightEnd * curve.end.y,
+  }
+}
+
+function parseHexColor(raw: string): RgbColor | null {
+  const text = raw.trim()
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text)
+  if (!match) return null
+  const digits = match[1]
+  if (digits.length === 3) {
+    const r = parseInt(digits[0], 16)
+    const g = parseInt(digits[1], 16)
+    const b = parseInt(digits[2], 16)
+    return [r * 17, g * 17, b * 17]
+  }
+  return [
+    parseInt(digits.slice(0, 2), 16),
+    parseInt(digits.slice(2, 4), 16),
+    parseInt(digits.slice(4, 6), 16),
+  ]
+}
+
+export function readEyePalette(styles: CSSStyleDeclaration): EyePalette | null {
+  const ink = parseHexColor(styles.getPropertyValue('--ink'))
+  const bronze = parseHexColor(styles.getPropertyValue('--bronze'))
+  const olive = parseHexColor(styles.getPropertyValue('--accent'))
+  const pupil = parseHexColor(styles.getPropertyValue('--brand-ink'))
+  const ember = parseHexColor(styles.getPropertyValue('--eye-ember'))
+  if (!ink || !bronze || !olive || !pupil || !ember) return null
+  return { ink, bronze, olive, pupil, ember }
 }
 
 type PassState = {
-  fiberPhase: number
-  ringPhase: number
-  breath: number
-  scanCenter: number
   irisX: number
   irisY: number
   pupilX: number
   pupilY: number
-  pupilR: number
+  pupilRadius: number
+  fiberPhase: number
+  ringPhase: number
+  breath: number
 }
 
 export class EyeIntrusionRenderer {
-  private readonly ctx: CanvasRenderingContext2D
+  private readonly context: CanvasRenderingContext2D
   private readonly image: ImageData
-  private readonly buf: Uint8ClampedArray
+  private readonly buffer: Uint8ClampedArray
+  private readonly palette: EyePalette
 
-  constructor(ctx: CanvasRenderingContext2D) {
-    this.ctx = ctx
-    this.image = ctx.createImageData(W, H)
-    this.buf = this.image.data
+  constructor(context: CanvasRenderingContext2D, palette: EyePalette) {
+    this.context = context
+    this.palette = palette
+    this.image = context.createImageData(CANVAS_WIDTH, CANVAS_HEIGHT)
+    this.buffer = this.image.data
   }
 
-  /**
-   * @param time 秒
-   * @param gazeX 瞳孔跟随位移（画布像素，已由组件换算并限制在 6 CSS px 之内）
-   * @param gazeY 同上
-   */
   render(time: number, gazeX: number, gazeY: number): void {
-    this.buf.fill(0)
+    this.buffer.fill(0)
 
-    const fiberPhase = time * 0.45
-    const ringPhase = time * 0.9
-    const driftX = 1.6 * Math.sin((TAU * time) / 7.3)
-    const driftY = 1.2 * Math.sin((TAU * time) / 11.6 + 1.1)
-    const breath = 0.96 + 0.04 * Math.sin(time * 1.3)
-    const scanCenter = ((time * 120) % (W + 900)) - 450
-
-    const irisX = IRIS_CX + driftX
-    const irisY = IRIS_CY + driftY
-    const pupilX = irisX + IRIS_R * GAZE_BASE_X + gazeX
-    const pupilY = irisY + IRIS_R * GAZE_BASE_Y + gazeY
-    const pupilR = IRIS_R * PUPIL_RATIO
+    const driftX = 1.4 * Math.sin((TAU * time) / 8.1)
+    const driftY = 1.1 * Math.sin((TAU * time) / 12.6 + 1.1)
+    const irisX = IRIS_CENTER_X + driftX
+    const irisY = IRIS_CENTER_Y + driftY
+    const pupilRadius = IRIS_RADIUS * PUPIL_RADIUS_RATIO
 
     const state: PassState = {
-      fiberPhase,
-      ringPhase,
-      breath,
-      scanCenter,
       irisX,
       irisY,
-      pupilX,
-      pupilY,
-      pupilR,
+      pupilX: irisX + gazeX,
+      pupilY: irisY + gazeY,
+      pupilRadius,
+      fiberPhase: time * 0.4,
+      ringPhase: time * 0.8,
+      breath: 0.97 + 0.03 * Math.sin(time * 1.2),
     }
 
-    this.pass(0, 0, 1, 0, state)
-    // 残影：整体错开一点点再落一层极淡的网点，强化「刚闯进来」的瞬间。
-    this.pass(GHOST_OFFSET_X, GHOST_OFFSET_Y, GHOST_STRENGTH * 0.55, 2, state)
+    this.paintHalftoneField(state)
+    this.context.putImageData(this.image, 0, 0)
 
-    // 瞳孔：真正的实心圆盘（唯一锐利黑色焦点），压在网点之上，
-    // 保证即便网点在中低密度区也不会让瞳孔散成一片糊点。
-    this.dot(pupilX, pupilY, pupilR * 1.16, PUPIL, 0.16, 1)
-    this.dot(pupilX, pupilY, pupilR, PUPIL, 0.92, 1)
-    this.dot(pupilX, pupilY, pupilR * 0.55, PUPIL, 0.5, 1)
-
-    this.ctx.putImageData(this.image, 0, 0)
+    this.paintPupil(state)
+    this.paintLid(UPPER_LID_CURVE, {
+      maxRadius: UPPER_LID_MAX_RADIUS,
+      maxAlpha: UPPER_LID_MAX_ALPHA,
+      steps: UPPER_LID_STEPS,
+      color: this.palette.ink,
+    })
+    this.paintLid(LOWER_LID_CURVE, {
+      maxRadius: LOWER_LID_MAX_RADIUS,
+      maxAlpha: LOWER_LID_MAX_ALPHA,
+      steps: LOWER_LID_STEPS,
+      color: this.palette.ink,
+    })
+    this.eraseHighlight(state)
+    this.paintEmberSpecks(state)
   }
 
-  private pass(
-    offsetX: number,
-    offsetY: number,
-    strength: number,
-    step: number,
-    state: PassState,
-  ): void {
-    for (let row = 0; row * CELL_H < H; row += step ? 2 : 1) {
-      for (let col = 0; col * CELL_W < W; col += step ? 2 : 1) {
-        const seed = hash(col, row)
-        const x = col * CELL_W + CELL_W / 2 + offsetX + (seed - 0.5) * 2.6
-        const y = row * CELL_H + CELL_H / 2 + offsetY + (hash(row, col) - 0.5) * 2.2
+  private paintHalftoneField(state: PassState): void {
+    const columns = Math.ceil(CANVAS_WIDTH / HALFTONE_CELL)
+    const rows = Math.ceil(CANVAS_HEIGHT / HALFTONE_CELL)
 
-        const shade = this.sample(x, y, state, seed)
-        if (shade === null) continue
+    for (let row = 0; row < rows; row += 1) {
+      for (let column = 0; column < columns; column += 1) {
+        const seed = stableNoise(column, row)
+        const x = column * HALFTONE_CELL + HALFTONE_CELL / 2 + (seed - 0.5) * 2.4
+        const y = row * HALFTONE_CELL + HALFTONE_CELL / 2 + (stableNoise(row, column) - 0.5) * 2.1
+        const shade = this.sampleField(x, y, state, seed)
+        if (!shade) continue
 
-        const cover = shade.cover
-        if (cover < 0.035) continue
-
-        // 普通格子把直径压到格子宽度以内，高密度区也留出纸色缝隙，避免网点
-        // 连成一整块深色；瞳孔例外，允许点与点咬合成一块实心黑，作为唯一焦点。
-        const base = shade.isPupil ? PUPIL_DOT_BASE : DOT_BASE
-        const radius = base * Math.sqrt(cover) * (step ? 1.16 : 1)
-        const alpha = Math.min(0.72, 0.30 + cover * 0.60) * strength
-        if (alpha < 0.02) continue
-        this.dot(x, y, radius, shade.rgb, alpha, step ? 0.62 : 1)
+        const radius = HALFTONE_DOT_BASE * Math.sqrt(shade.cover)
+        const alpha = Math.min(0.7, 0.26 + shade.cover * 0.56) * state.breath
+        if (alpha < 0.03) continue
+        this.paintDisc(x, y, radius, shade.color, alpha)
       }
     }
   }
 
-  private sample(
+  private sampleField(
     x: number,
     y: number,
     state: PassState,
     seed: number,
-  ): { cover: number; rgb: readonly [number, number, number]; isPupil: boolean } | null {
-    const irisDX = x - state.irisX
-    const irisDY = y - state.irisY
-    const distance = Math.sqrt(irisDX * irisDX + irisDY * irisDY)
-    const d = distance / IRIS_R
+  ): { cover: number; color: RgbColor } | null {
+    const offsetX = x - state.irisX
+    const offsetY = y - state.irisY
+    const distance = Math.sqrt(offsetX * offsetX + offsetY * offsetY)
+    const radiusRatio = distance / IRIS_RADIUS
 
-    const angle = Math.atan2(irisDY, irisDX)
-    const fiber = Math.sin(angle * 22 + 1.6 * Math.sin(angle * 6 + state.fiberPhase))
-    const ring = Math.sin(d * 26 - state.ringPhase)
-    const texture = (0.5 + 0.5 * fiber) * (0.72 + 0.28 * (0.5 + 0.5 * ring))
-    const grain = 0.5 + 0.5 * Math.sin(x * 0.05 + y * 0.09)
+    if (radiusRatio < PUPIL_RADIUS_RATIO) return null
 
-    let cover = 0
-    let rgb: readonly [number, number, number] = INK
-    let isPupil = false
+    const leftFade = smooth01((x - LEFT_CUTOFF) / LEFT_CUTOFF_SPAN)
+    if (leftFade <= 0) return null
+    const topFade = smooth01(y / TOP_FADE_SPAN)
+    const bottomFade = smooth01((CANVAS_HEIGHT - 8 - y) / BOTTOM_FADE_SPAN)
+    const edgeFade = leftFade * topFade * bottomFade
+    if (edgeFade <= 0) return null
 
-    if (d < PUPIL_RATIO) {
-      // 瞳孔：唯一的实心黑，作为与正文首字对视的焦点。
-      cover = 1
-      rgb = PUPIL
-      isPupil = true
-    } else if (d < 1) {
-      // 虹膜：墨 / 古铜 / 橄榄绿混排纤维，外缘一圈墨色角膜环。
-      cover = 0.62 + 0.34 * texture
-      rgb = seed < 0.4 ? BRONZE : seed < 0.76 ? OLIVE : INK
-      if (d > LIMBAL_INNER) {
-        cover = Math.max(cover, 0.86 + 0.14 * texture)
-        rgb = INK
+    const angle = Math.atan2(offsetY, offsetX)
+    const fiber = Math.sin(angle * 24 + 1.8 * Math.sin(angle * 7 + state.fiberPhase))
+    const ring = Math.sin(radiusRatio * 30 - state.ringPhase)
+    const texture = (0.5 + 0.5 * fiber) * (0.7 + 0.3 * (0.5 + 0.5 * ring))
+    const grain = 0.5 + 0.5 * Math.sin(x * 0.052 + y * 0.087)
+
+    if (radiusRatio < 1) {
+      if (radiusRatio > LIMBAL_RING_INNER_RATIO) {
+        const cover = (0.9 + 0.1 * texture) * edgeFade
+        return { cover: clamp01(cover), color: seed < 0.82 ? this.palette.ink : this.palette.bronze }
       }
-      // 下缘（正文一侧）减薄，保证正文段落可读。
-      const lower = smooth01((irisDY / IRIS_R - 0.1) / 0.6)
-      cover *= 1 - 0.4 * lower
-    } else {
-      // 虹膜之外：向上弥散的墨云压到编号与标题字形上，其余方向只留极淡渗透。
-      const up = Math.max(0, state.irisY - y)
-      const spill =
-        up > 0
-          ? SPILL_GAIN *
-            Math.exp(-Math.pow(up / SPILL_UP, SPILL_POWER) - Math.pow(irisDX / SPILL_X, 2))
-          : 0
-      const bleed = BLEED_GAIN * Math.exp(-(d - 1) * BLEED_DECAY)
-      cover = Math.max(spill, bleed) * (0.82 + 0.36 * grain)
-      rgb = seed < 0.44 ? INK : seed < 0.72 ? BRONZE : OLIVE
+      const cover = (IRIS_TEXTURE_BASE + IRIS_TEXTURE_GAIN * texture) * edgeFade
+      const color =
+        seed < 0.36 ? this.palette.bronze : seed < 0.7 ? this.palette.olive : this.palette.ink
+      return { cover: clamp01(cover), color }
     }
 
-    // 高光：虹膜左上角一小簇红色点缀，红色只在极少量格点上出现。
-    if (!isPupil && d < 1.05) {
-      const hx = x - (state.irisX - IRIS_R * 0.34)
-      const hy = y - (state.irisY - IRIS_R * 0.32)
-      if (hx * hx + hy * hy < IRIS_R * IRIS_R * 0.03) {
-        cover = Math.max(cover, 0.55)
-        if (seed < 0.62) rgb = EMBER
-      }
-    }
-
-    // 闯入方向（虹膜右侧）略密、左外侧逐步稀疏消散。
-    const lateral = (x - state.irisX) / IRIS_R
-    const asymmetry = 0.82 + 0.18 * smooth01((lateral + 2.4) / 3)
-
-    // 画布边界的收边，避免出现直边裁切。
-    const fade =
-      smooth01((x - 1) / 20) * smooth01((y - 2) / 40) * smooth01((H - 4 - y) / 76)
-
-    // 瞳孔是唯一允许做实的地方：不吃稀疏衰减，保持锐利焦点。
-    cover *= (isPupil ? 1 : asymmetry) * fade * state.breath
-
-    // 一道很浅的横向扫描带，让网点有呼吸感，不至于死板。
-    const scan = Math.exp(-Math.pow((x - state.scanCenter) / 150, 2))
-    cover *= 1 - 0.14 * scan
-
-    if (cover <= 0) return null
-    return { cover: clamp01(cover), rgb, isPupil }
+    const outward = radiusRatio - 1
+    const upwardRatio = clamp01((state.irisY - y) / IRIS_RADIUS)
+    const spillGain = SPILL_BASE_GAIN + SPILL_UPWARD_GAIN * upwardRatio
+    const spill = spillGain * Math.exp(-outward * SPILL_DECAY) * (0.78 + 0.4 * grain)
+    const cover = spill * edgeFade
+    if (cover < 0.04) return null
+    const color = seed < 0.5 ? this.palette.ink : seed < 0.78 ? this.palette.bronze : this.palette.olive
+    return { cover: clamp01(cover), color }
   }
 
-  private dot(
-    cx: number,
-    cy: number,
-    radius: number,
-    rgb: readonly [number, number, number],
-    alpha: number,
-    strength: number,
-  ): void {
-    const reach = radius + 0.9
-    const x0 = Math.max(0, Math.floor(cx - reach))
-    const x1 = Math.min(W - 1, Math.ceil(cx + reach))
-    const y0 = Math.max(0, Math.floor(cy - reach))
-    const y1 = Math.min(H - 1, Math.ceil(cy + reach))
-    if (x0 > x1 || y0 > y1) return
+  private paintPupil(state: PassState): void {
+    this.paintDisc(state.pupilX, state.pupilY, state.pupilRadius * 1.16, this.palette.pupil, 0.24)
+    this.paintDisc(state.pupilX, state.pupilY, state.pupilRadius, this.palette.pupil, 0.94)
+  }
 
-    for (let py = y0; py <= y1; py += 1) {
-      const ddy = py + 0.5 - cy
-      for (let px = x0; px <= x1; px += 1) {
-        const ddx = px + 0.5 - cx
-        const dist = Math.sqrt(ddx * ddx + ddy * ddy)
-        let coverage = radius - dist + 0.5
-        if (coverage <= 0) continue
-        if (coverage > 1) coverage = 1
-        const a = alpha * coverage * strength
-        if (a <= 0.004) continue
-        const offset = (py * W + px) * 4
-        const inverse = 1 - a
-        this.buf[offset] = this.buf[offset] * inverse + rgb[0] * a
-        this.buf[offset + 1] = this.buf[offset + 1] * inverse + rgb[1] * a
-        this.buf[offset + 2] = this.buf[offset + 2] * inverse + rgb[2] * a
-        this.buf[offset + 3] = this.buf[offset + 3] * inverse + 255 * a
-      }
+  private paintLid(curve: LidCurve, options: LidPaintOptions): void {
+    for (let step = 0; step <= options.steps; step += 1) {
+      const position = step / options.steps
+      const point = cubicPoint(curve, position)
+      const taper = Math.pow(Math.sin(Math.PI * position), 0.55)
+      const wobble = 1 + 0.14 * Math.sin(step * 2.17)
+      const radius = (0.85 + options.maxRadius * taper) * wobble
+      const alpha = options.maxAlpha * (0.34 + 0.66 * taper)
+      if (alpha < 0.02) continue
+      this.paintDisc(point.x, point.y, radius, options.color, alpha)
     }
+  }
+
+  private eraseHighlight(state: PassState): void {
+    const originX = HIGHLIGHT_CENTER.x + (state.irisX - IRIS_CENTER_X) * 0.9
+    const originY = HIGHLIGHT_CENTER.y + (state.irisY - IRIS_CENTER_Y) * 0.9
+    const context = this.context
+    context.save()
+    context.globalCompositeOperation = 'destination-out'
+    context.translate(originX, originY)
+    context.rotate(HIGHLIGHT_TILT)
+    const gradient = context.createRadialGradient(0, 0, 0, 0, 0, HIGHLIGHT_RADIUS_X)
+    gradient.addColorStop(0, 'rgba(0, 0, 0, 1)')
+    gradient.addColorStop(0.55, 'rgba(0, 0, 0, 0.92)')
+    gradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    context.fillStyle = gradient
+    context.beginPath()
+    context.ellipse(0, 0, HIGHLIGHT_RADIUS_X, HIGHLIGHT_RADIUS_Y, 0, 0, TAU)
+    context.fill()
+    context.restore()
+  }
+
+  private paintEmberSpecks(state: PassState): void {
+    for (const speck of EMBER_SPECKS) {
+      const x = state.irisX + Math.cos(speck.angle) * IRIS_RADIUS * speck.distance
+      const y = state.irisY + Math.sin(speck.angle) * IRIS_RADIUS * speck.distance
+      this.paintDisc(x, y, speck.radius, this.palette.ember, speck.alpha)
+    }
+  }
+
+  private paintDisc(
+    centerX: number,
+    centerY: number,
+    radius: number,
+    color: RgbColor,
+    alpha: number,
+  ): void {
+    const context = this.context
+    context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`
+    context.beginPath()
+    context.arc(centerX, centerY, radius, 0, TAU)
+    context.fill()
   }
 }

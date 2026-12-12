@@ -1,5 +1,5 @@
 ﻿import { useEffect, useRef, useState } from 'react'
-import { EyeIntrusionRenderer, intrusionEyeGeometry } from '../lib/eyeIntrusion'
+import { EyeIntrusionRenderer, intrusionEyeGeometry, readEyePalette } from '../lib/eyeIntrusion'
 import '../styles/eye-intrusion.css'
 
 /** 瞳孔跟随光标的位移上限（CSS 像素），超出会削弱「对视」的克制感。 */
@@ -28,9 +28,15 @@ export function EyeIntrusion({ className = '' }: Props) {
       return
     }
 
+    const palette = readEyePalette(getComputedStyle(canvas))
+    if (!palette) {
+      setFailed(true)
+      return
+    }
+
     let renderer: EyeIntrusionRenderer
     try {
-      renderer = new EyeIntrusionRenderer(ctx)
+      renderer = new EyeIntrusionRenderer(ctx, palette)
     } catch {
       setFailed(true)
       return

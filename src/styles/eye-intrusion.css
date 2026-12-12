@@ -1,31 +1,45 @@
-/* 关于页 · 眼睛入侵图层
-   与 ascii-eye.css 的图版眼睛完全独立：这里的 class 一律以 eye-intrusion 开头，
-   不触碰 3D 胸像的 .bust-stage 断言。
-
-   几何口径：画布 1200×640，虹膜锚点 (239, 350) 在实际渲染中与正文首字「我」的
-   字形中心重合；虹膜上方的墨云压到「09 / About」编号与「关于与联系」标题字形上。
-   桌面端图层左上角落在页面 (172.8, 51.4)，缩放 1.056 → 锚点落在 (425, 421)。 */
-
-.about-shell {
-  position: relative;
-}
-
 .eye-intrusion {
   position: absolute;
-  top: clamp(-30px, -1.5vw, -10px);
+  top: clamp(-28px, -2vh, -8px);
   right: 0;
-  width: clamp(720px, 88vw, 1300px);
+  width: 62vw;
   z-index: 5;
   pointer-events: none;
   mix-blend-mode: multiply;
-  transform-origin: 100% 20%;
+  transform-origin: 100% 22%;
   animation: eye-intrusion-enter 0.6s cubic-bezier(0.2, 0, 0, 1) both;
-  -webkit-mask-image:
-    radial-gradient(80% 92% at 22% 52%, #000 0%, #000 58%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.32) 86%, rgba(0, 0, 0, 0) 98%),
-    radial-gradient(26% 20% at 4% 30%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 58%, rgba(0, 0, 0, 0) 88%);
-  mask-image:
-    radial-gradient(80% 92% at 22% 52%, #000 0%, #000 58%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.32) 86%, rgba(0, 0, 0, 0) 98%),
-    radial-gradient(26% 20% at 4% 30%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 58%, rgba(0, 0, 0, 0) 88%);
+  -webkit-mask-image: radial-gradient(
+      46% 64% at 80% 43%,
+      #000 0%,
+      #000 38%,
+      rgba(0, 0, 0, 0.94) 58%,
+      rgba(0, 0, 0, 0.55) 79%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.5) 9%,
+      rgba(0, 0, 0, 0.88) 17%,
+      #000 24%
+    );
+  mask-image: radial-gradient(
+      46% 64% at 80% 43%,
+      #000 0%,
+      #000 38%,
+      rgba(0, 0, 0, 0.94) 58%,
+      rgba(0, 0, 0, 0.55) 79%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.5) 9%,
+      rgba(0, 0, 0, 0.88) 17%,
+      #000 24%
+    );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .eye-intrusion__inner {
@@ -37,88 +51,59 @@
   display: block;
   width: 100%;
   height: auto;
+  background: transparent;
 }
 
 @keyframes eye-intrusion-enter {
   from {
-    transform: translate3d(38%, 10px, 0) rotate(1.4deg);
     opacity: 0;
+    transform: translate3d(4%, -3%, 0) scale(1.04);
   }
   to {
-    transform: none;
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-/* 文字层不加 z-index：图层 z-index:5 会盖在标题与编号之上，靠 multiply 让
-   网点与字形叠加（保留字形轮廓，同时让网点真正压在字上）。 */
+@media (max-width: 1180px) {
+  .eye-intrusion {
+    width: 68vw;
+  }
+}
 
 @media (max-width: 900px) {
-  /* 平板带宽：同比例缩小，避免网点把标题压得难读；用微位移把瞳孔对到「我」。 */
   .eye-intrusion {
-    top: 0;
-    left: 0;
-    right: auto;
-    width: 100%;
-    transform-origin: 82% 0;
-    overflow: hidden;
-    -webkit-mask-image:
-      radial-gradient(72% 60% at 21% 56%, #000 0%, #000 62%, rgba(0, 0, 0, 0.82) 76%, rgba(0, 0, 0, 0.3) 90%, rgba(0, 0, 0, 0) 100%);
-    mask-image:
-      radial-gradient(72% 60% at 21% 56%, #000 0%, #000 62%, rgba(0, 0, 0, 0.82) 76%, rgba(0, 0, 0, 0.3) 90%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  .eye-intrusion__inner {
-    width: 112vw;
-    transform: translate(-10.7vw, 27px);
-  }
-
-  .about-page .page-head {
-    margin-top: 0;
-  }
-
-  @keyframes eye-intrusion-enter {
-    from {
-      transform: translate3d(0, -30%, 0);
-      opacity: 0;
-    }
-    to {
-      transform: none;
-      opacity: 1;
-    }
-  }
-}
-
-@media (max-width: 560px) {
-  /* 手机端：画布被放大到 336vw（缩放 1.05，与桌面同量级），从顶部边缘侵入，
-     虹膜锚点用 left/top 精调到正文首字「我」的字形中心。 */
-  .eye-intrusion {
-    top: -90.4px;
-    left: 0;
-    right: auto;
-    width: 100%;
-    transform-origin: 30% 0;
-    overflow: hidden;
-    -webkit-mask-image:
-      radial-gradient(70% 62% at 21% 56%, #000 0%, #000 62%, rgba(0, 0, 0, 0.84) 78%, rgba(0, 0, 0, 0.34) 92%, rgba(0, 0, 0, 0) 100%);
-    mask-image:
-      radial-gradient(70% 62% at 21% 56%, #000 0%, #000 62%, rgba(0, 0, 0, 0.84) 78%, rgba(0, 0, 0, 0.34) 92%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  .eye-intrusion__inner {
-    width: 336vw;
-    transform: translate(-50.67vw, 0);
-  }
-
-  @keyframes eye-intrusion-enter {
-    from {
-      transform: translate3d(0, -34%, 0);
-      opacity: 0;
-    }
-    to {
-      transform: none;
-      opacity: 1;
-    }
+    top: -12vw;
+    width: 100vw;
+    transform-origin: 100% 30%;
+    -webkit-mask-image: radial-gradient(
+        64% 96% at 76% 46%,
+        #000 0%,
+        #000 40%,
+        rgba(0, 0, 0, 0.9) 62%,
+        rgba(0, 0, 0, 0.4) 84%,
+        rgba(0, 0, 0, 0) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 6%,
+        rgba(0, 0, 0, 0.55) 20%,
+        #000 34%
+      );
+    mask-image: radial-gradient(
+        64% 96% at 76% 46%,
+        #000 0%,
+        #000 40%,
+        rgba(0, 0, 0, 0.9) 62%,
+        rgba(0, 0, 0, 0.4) 84%,
+        rgba(0, 0, 0, 0) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 6%,
+        rgba(0, 0, 0, 0.55) 20%,
+        #000 34%
+      );
   }
 }
 
