@@ -5,6 +5,7 @@ import { Footer } from './Footer'
 import { SkipLink } from './SkipLink'
 import { navItems, site } from '../data/site'
 import { routeMeta, postTitles, codeTitles, bookTitles, snippetTitle } from '../data/routes'
+import { customTitle, subscribeTitle } from '../lib/pageTitle'
 
 const BASE_TITLE = `${site.name} · ${site.tagline}`
 
@@ -36,7 +37,11 @@ export function Layout() {
   const location = useLocation()
 
   useEffect(() => {
-    document.title = titleFor(location.pathname)
+    const apply = () => {
+      document.title = customTitle(location.pathname) || titleFor(location.pathname)
+    }
+    apply()
+    return subscribeTitle(apply)
   }, [location.pathname])
 
   return (

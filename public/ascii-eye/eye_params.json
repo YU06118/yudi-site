@@ -1,0 +1,221 @@
+{
+ "version": "web-embed-1",
+ "source": "crimson_ascii_eye.py (P1 G1)",
+ "seed": 1337,
+ "grid": {
+  "cols": 160,
+  "rows": 54,
+  "cellWidth": 6,
+  "cellHeight": 12,
+  "logicWidth": 960,
+  "logicHeight": 648
+ },
+ "glyph": {
+  "atlas": {
+   "variants": [
+    {
+     "file": "glyph_atlas_1x.png",
+     "cellWidth": 6,
+     "cellHeight": 12,
+     "glyphCount": 13,
+     "characters": " =vxOkW%NqF8E",
+     "coverage": [
+      0.0,
+      0.1667,
+      0.1944,
+      0.2222,
+      0.25,
+      0.2778,
+      0.3056,
+      0.3333,
+      0.3611,
+      0.3889,
+      0.4167,
+      0.4444,
+      0.5
+     ],
+     "scale": 1
+    },
+    {
+     "file": "glyph_atlas_3x.png",
+     "cellWidth": 18,
+     "cellHeight": 36,
+     "scale": 3
+    }
+   ]
+  },
+  "deadZoneRatio": 0.15,
+  "maxStepQuiet": 1,
+  "maxStepRelax": 3,
+  "minHoldSeconds": 0.04,
+  "holdJitterSpan": 0.9
+ },
+ "tiers": {
+  "colors": [
+   [
+    5,
+    3,
+    4
+   ],
+   [
+    42,
+    5,
+    16
+   ],
+   [
+    122,
+    10,
+    30
+   ],
+   [
+    196,
+    20,
+    52
+   ],
+   [
+    255,
+    17,
+    58
+   ],
+   [
+    255,
+    242,
+    244
+   ]
+  ],
+  "boundaries": [
+   [
+    0.1,
+    0.094
+   ],
+   [
+    0.26,
+    0.254
+   ],
+   [
+    0.42,
+    0.414
+   ],
+   [
+    0.58,
+    0.574
+   ],
+   [
+    0.9972,
+    0.9912
+   ]
+  ],
+  "ditherSpan": 0.009
+ },
+ "field": {
+  "gazeFollowStrength": 0.5,
+  "gazeSmoothing": 0.16,
+  "liveGazeSmoothing": 0.075,
+  "irisDriftPxX": 2.0,
+  "irisDriftPxY": 1.5,
+  "irisRadiusRatio": 0.48,
+  "irisRadiusWobble": 0.028,
+  "pupilRadius": 0.34,
+  "pupilWobble": 0.045,
+  "slowPeriods": [
+   7.3,
+   11.6,
+   19.4
+  ],
+  "driftComponents": [
+   [
+    0.003,
+    7.3,
+    0.0
+   ],
+   [
+    0.003,
+    11.6,
+    1.1
+   ],
+   [
+    0.002,
+    19.4,
+    2.3
+   ]
+  ]
+ },
+ "timing": {
+  "breathingTau": 0.15,
+  "breathingComponents": [
+   [
+    0.012,
+    0.28,
+    0.0
+   ],
+   [
+    0.006,
+    1.0,
+    1.0471975511965976
+   ]
+  ],
+  "scanHz": 1.0,
+  "scanAmp": 0.015,
+  "blinkSchedule": [
+   [
+    3.1,
+    0.42
+   ],
+   [
+    8.55,
+    0.36
+   ],
+   [
+    12.4,
+    0.3
+   ]
+  ],
+  "blinkDepth": 0.94
+ },
+ "brightnessLock": {
+  "oneHzAmp": 0.013,
+  "slowAmp": 0.005,
+  "slowHz": 0.28,
+  "blinkGuard": 0.995,
+  "minGainDelta": 0.0005
+ },
+ "event": {
+  "file": "event_plan.json",
+  "count": 1000,
+  "period": 5.0,
+  "totalSeconds": 5000.0
+ },
+ "post": {
+  "scanlineEvery": 3,
+  "scanlineFactor": 0.93,
+  "redOffsetPx": 1,
+  "eventRedOffsetPx": 3,
+  "bloomStrength": 0.24,
+  "bloomIterations": 2,
+  "bloomDownsample": 4
+ },
+ "gridAssets": {
+  "file": "static_grids_160x54.bin",
+  "cols": 160,
+  "rows": 54,
+  "dtype": "float32-le",
+  "gridOrder": [
+   "grain",
+   "glyphDither",
+   "tierDither",
+   "hold",
+   "localWeight",
+   "vignette"
+  ],
+  "bytesPerGrid": 34560,
+  "totalBytes": 207360,
+  "geometry": {
+   "canvasWidth": 960,
+   "canvasHeight": 648,
+   "radiusX": 320.5895,
+   "radiusY": 304.56,
+   "lidCurvePower": 0.42,
+   "eyeAspect": 0.95
+  }
+ }
+}

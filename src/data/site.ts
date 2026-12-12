@@ -21,6 +21,7 @@ export const navItems: NavItem[] = [
   { label: '阅读', path: '/reading/', en: 'Reading' },
   { label: '校园', path: '/campus/', en: 'Campus' },
   { label: '文章', path: '/journal/', en: 'Journal' },
+  { label: '知识库', path: '/knowledge/', en: 'Knowledge' },
   { label: '标志', path: '/identity/', en: 'Identity' },
   { label: '关于', path: '/about/', en: 'About' },
   { label: '实验', path: '/lab/', en: 'Lab' },

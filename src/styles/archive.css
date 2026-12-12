@@ -58,6 +58,15 @@
   background: var(--brand-bronze);
   height: 20px;
 }
+.archive-scale__tick.is-selected .archive-scale__dot {
+  background: var(--accent);
+  width: 7px;
+  height: 22px;
+}
+.archive-scale__tick.is-selected .archive-scale__year {
+  color: var(--accent);
+}
+
 .archive-scale__year {
   font-size: 0.58rem;
   writing-mode: vertical-rl;
@@ -185,6 +194,81 @@
   background: var(--paper);
 }
 
+.archive-view {
+  border-top: 1px solid var(--border);
+  padding-top: 1.7rem;
+  margin-bottom: 3rem;
+}
+.archive-view__head { max-width: 46rem; }
+.archive-view__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  margin: 0 0 0.55rem;
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+.archive-view__tag {
+  color: var(--brand-bronze);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+.archive-view__title {
+  margin: 0 0 0.5rem;
+  font-size: var(--step-2);
+}
+.archive-view__note {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.archive-view__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.archive-view__step {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+.archive-view__step:hover:not(:disabled),
+.archive-view__step:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.archive-view__step:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.archive-view__pos {
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+.archive-view .archive-frame { margin-top: 1.3rem; }
+.archive-view__empty {
+  margin-top: 1.3rem;
+  font-size: var(--step--1);
+  color: var(--ink-faint);
+}
+
+@media (max-width: 720px) {
+  .archive-view__nav { flex-wrap: wrap; gap: 0.7rem; }
+}
+
 @media (max-width: 720px) {
   .archive-scale__year { display: none; }
   .archive-scale__rail { height: 2rem; }
@@ -197,5 +281,5 @@
 }
 
 @media print {
-  .archive-scale, .archive-frame__toggle, .archive-frame__panel { display: none !important; }
+  .archive-scale, .archive-view__nav, .archive-frame__toggle, .archive-frame__panel { display: none !important; }
 }

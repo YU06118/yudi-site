@@ -36,7 +36,7 @@ export default function Lab() {
     <div className="container page lab-page">
       <header className="page-head lab-head">
         <div>
-          <p className="label">09 / Lab</p>
+          <p className="label">10 / Lab</p>
           <h1 className="page-title">视觉实验</h1>
           <p className="lead page-lead">给简记做的一页概念演示。没用图片，全是代码画出来的。</p>
         </div>

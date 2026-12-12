@@ -1,0 +1,329 @@
+.kb-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.kb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 1.1rem 1.6rem 1.1rem 0;
+  margin-right: 1.6rem;
+  border-right: 1px solid var(--border);
+}
+
+.kb-stat:last-child {
+  border-right: 0;
+  margin-right: 0;
+}
+
+.kb-stat__num {
+  font-size: var(--step-2);
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.kb-stat__label {
+  font-size: var(--step--2);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.kb-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: clamp(20px, 3vw, 28px);
+}
+
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.kb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(18px, 2vw, 24px);
+  background: var(--paper-3);
+  border: 1px solid var(--border);
+}
+
+.kb-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: var(--step--2);
+  letter-spacing: var(--ls-caps);
+  color: var(--ink-faint);
+}
+
+.kb-card__order {
+  color: var(--accent);
+}
+
+.kb-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  letter-spacing: var(--ls-title);
+  margin: 0;
+}
+
+.kb-card__name a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.kb-card__name a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.kb-card__sum {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kb-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.kb-card__more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.kb-card__more:hover {
+  color: var(--accent-hover);
+}
+
+.kb-card__void {
+  margin-left: auto;
+  color: var(--ink-faint);
+}
+
+.kb-doclist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.kb-doclist__item {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kb-doclist__no {
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.kb-doclist__title {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.kb-doclist__title:hover {
+  color: var(--accent);
+}
+
+.kb-doclist__meta {
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.kb-doc__head {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.kb-doc__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.2vw, var(--step-4));
+  line-height: 1.3;
+  letter-spacing: var(--ls-title);
+  margin: 0.5rem 0 0.9rem;
+}
+
+.kb-body {
+  max-width: var(--measure);
+  font-size: var(--step-0);
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.kb-body__h3 {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.4;
+  letter-spacing: var(--ls-title);
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.kb-body__h4 {
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--ink);
+}
+
+.kb-body__p {
+  margin: 0 0 1rem;
+}
+
+.kb-body__list {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.kb-body__list li {
+  margin-bottom: 0.4rem;
+}
+
+.kb-body__quote {
+  margin: 1.2rem 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+}
+
+.kb-body__codehit {
+  margin: 1rem 0 0.3rem;
+  font-size: var(--step--2);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.kb-body__code {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper-3);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-height: 30rem;
+  overflow-y: auto;
+}
+
+.kb-body__code code {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.kb-body__tablewrap {
+  margin: 0 0 1.2rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.kb-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--step--1);
+}
+
+.kb-table th,
+.kb-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.kb-table th {
+  background: var(--accent-wash);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kb-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.kb-table td:last-child,
+.kb-table th:last-child {
+  border-right: 0;
+}
+
+.kb-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  color: var(--ink-soft);
+}
+
+.kb-state__back {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.kb-state__back:hover {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 860px) {
+  .kb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kb-doclist__item {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    row-gap: 0.2rem;
+  }
+
+  .kb-doclist__meta {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-card__name a,
+  .kb-doclist__title {
+    transition: none;
+  }
+}

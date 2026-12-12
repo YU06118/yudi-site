@@ -10,6 +10,7 @@ export const routeMeta: RouteMeta[] = [
   { path: '/reading/', title: `阅读 · ${SITE_NAME}`, description: `六本科幻，读完的写几句，没读的先记着。` },
   { path: '/campus/', title: `校园 · ${SITE_NAME}`, description: `军训、第一节课、社团，和每天走的那条路。` },
   { path: '/journal/', title: `文章 · ${SITE_NAME}`, description: `写学习，写代码，也写点日常。` },
+  { path: '/knowledge/', title: `知识库 · ${SITE_NAME}`, description: `平时整理的技术笔记和项目文档，按库归档，逐篇可读。` },
   { path: '/identity/', title: `标志 · ${SITE_NAME}`, description: `这个方框怎么来的，颜色和字体怎么定的。` },
   { path: '/about/', title: `关于 · ${SITE_NAME}`, description: `我是谁、在学什么、怎么联系我。` },
   { path: '/lab/', title: `视觉实验 · ${SITE_NAME}`, description: `给简记做的三个视觉演示：墨点粒子场、滚动叙事、能下载的海报。` },

@@ -33,12 +33,16 @@ export const versions: Version[] = [
   { version: '4.4', date: '2026.11', label: '核查修复与档案页', note: '修了标题映射和回归脚本，旧版直接嵌进站里。' },
   { version: '4.5', date: '2026.11', label: '修深链', note: '内页刷新不再是 404，分享出去的地址能打开了。' },
   { version: '4.6', date: '2026.11', label: '旧版全搬进来', note: '二十四个版本都放进了档案页，一个域名装完。' },
+  { version: '4.7', date: '2026.11', label: '地址收口', note: '所有页面统一成带斜杠的地址，档案里的字体抽出来共用。' },
+  { version: '4.8', date: '2026.11', label: '旧站点也能点', note: '以前每版只有一页，导航点不动；补成每版都有自己的几个页面。' },
+  { version: '4.9', date: '2026.11', label: '按审查改了一轮', note: '键盘能画方框了，样式拆开加载，首页补了结构化数据。' },
+  { version: '5.0', date: '2026.12', label: '关于页那只眼睛', note: '眼睛挪到右上角，盯着光标看；边上裂了。档案也一起搬到这一版。' },
 ]
 
-export const currentVersion = '4.6'
+export const currentVersion = '5.0'
 
 export const TIMELINE_START = { year: 2022, month: 11 }
-export const TIMELINE_MONTHS = 48
+export const TIMELINE_MONTHS = 49
 
 export function monthIndex(date: string): number {
   const [y, m] = date.split('.').map(Number)

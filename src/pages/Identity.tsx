@@ -19,7 +19,7 @@ export default function Identity() {
   return (
     <div className="container page identity-page">
       <header className="page-head">
-        <p className="label">07 / Identity</p>
+        <p className="label">08 / Identity</p>
         <h1 className="page-title">标志解读</h1>
         <p className="lead page-lead">Logo 最早就是一个方框，右上角留了个口。没想太多，只是觉得全封死有点闷。</p>
       </header>

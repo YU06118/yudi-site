@@ -19,7 +19,7 @@ function readEnv() {
 const env = readEnv()
 const site = (env.VITE_SITE_URL || PLACEHOLDER).replace(/\/$/, '')
 const base = (env.VITE_BASE || '/').replace(/\/$/, '')
-// VITE_SITE_URL 若已自带部署子路径（如 https://user.github.io/repo），不再重复拼接 base
+// GitHub Pages 子路径部署时 VITE_SITE_URL 已含 /yudi-site，避免与 VITE_BASE 重复拼接
 const sitePrefix = base && !site.endsWith(base) ? `${site}${base}` : site
 
 const configured = site !== PLACEHOLDER
@@ -67,6 +67,33 @@ for (const [file, prefix] of [['code.ts', '/code/'], ['reading.ts', '/reading/']
   }
 }
 
+const kbDir = join(ROOT, 'public/kb')
+const kbIndexFile = join(kbDir, 'index.json')
+if (existsSync(kbIndexFile)) {
+  const kbIndex = JSON.parse(readFileSync(kbIndexFile, 'utf-8'))
+  const trim = (text, size) => {
+    const flat = (text || '').replace(/\s+/g, ' ').trim()
+    return flat.length > size ? `${flat.slice(0, size)}…` : flat
+  }
+  for (const lib of kbIndex.libraries) {
+    const libFile = join(kbDir, `${lib.slug}.json`)
+    if (!existsSync(libFile)) continue
+    const libData = JSON.parse(readFileSync(libFile, 'utf-8'))
+    const libName = libData.name || lib.slug
+    const libDesc = trim(libData.summary, 110) || `${libName} 知识库的全部文档。`
+    metaPages.push({ path: `/knowledge/${lib.slug}/`, title: `${libName} · ${siteName}`, description: libDesc, main: false })
+    for (const doc of libData.docs || []) {
+      metaPages.push({
+        path: `/knowledge/${lib.slug}/${doc.slug}/`,
+        title: `${doc.title} · ${libName} · ${siteName}`,
+        description: trim(`${doc.title}，出自知识库「${libName}」。`, 110),
+        main: false,
+      })
+    }
+  }
+  console.log(`[postbuild] 知识库静态入口已排入 ${kbIndex.libraries.length} 个库`)
+}
+
 function injectMeta(html, { path, title, description }) {
 
   const canonical = `${sitePrefix}${path}`
@@ -97,11 +124,14 @@ writeFileSync(notFoundFile, notFoundHtml.replace(/<head>/, '<head>\n    <meta na
 console.log('[postbuild] dist/404.html 已生成（noindex）')
 
 const leftovers = []
+const KB_CONTENT_DIR = join(DIST, 'kb')
 const walk = (d) => {
   for (const e of readdirSync(d, { withFileTypes: true })) {
     const p = join(d, e.name)
-    if (e.isDirectory()) walk(p)
-    else if (/\.(html|xml|txt|json)$/.test(e.name) && readFileSync(p, 'utf-8').includes(PLACEHOLDER)) leftovers.push(p)
+    if (e.isDirectory()) {
+      if (p === KB_CONTENT_DIR) continue
+      walk(p)
+    } else if (/\.(html|xml|txt|json)$/.test(e.name) && readFileSync(p, 'utf-8').includes(PLACEHOLDER)) leftovers.push(p)
   }
 }
 walk(DIST)

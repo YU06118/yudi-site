@@ -18,6 +18,9 @@ const About = lazy(() => import('./pages/About'))
 const Lab = lazy(() => import('./pages/Lab'))
 const Archive = lazy(() => import('./pages/Archive'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Knowledge = lazy(() => import('./pages/Knowledge'))
+const KnowledgeLibrary = lazy(() => import('./pages/KnowledgeLibrary'))
+const KnowledgeDoc = lazy(() => import('./pages/KnowledgeDoc'))
 
 const Loading = () => <div className="route-loading mono">正在装载……</div>
 const withSuspense = (node: React.ReactNode) => <Suspense fallback={<Loading />}>{node}</Suspense>
@@ -37,6 +40,9 @@ export const router = createBrowserRouter([
       { path: 'campus', element: withSuspense(<Campus />) },
       { path: 'journal', element: withSuspense(<Journal />) },
       { path: 'journal/:slug', element: withSuspense(<JournalPost />) },
+      { path: 'knowledge', element: withSuspense(<Knowledge />) },
+      { path: 'knowledge/:library', element: withSuspense(<KnowledgeLibrary />) },
+      { path: 'knowledge/:library/:doc', element: withSuspense(<KnowledgeDoc />) },
       { path: 'identity', element: withSuspense(<Identity />) },
       { path: 'about', element: withSuspense(<About />) },
       { path: 'lab', element: withSuspense(<Lab />) },

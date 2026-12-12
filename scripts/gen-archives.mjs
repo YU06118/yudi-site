@@ -313,6 +313,36 @@ const pages = [
   <p>从初三那个只有一个标题的网页，到现在。中间停过两次，一次中考，一次高考。每一版都能点开看。</p>
   <section class="block"><h2>档案页</h2><p class="muted">版本时间线做成了刻度，按年分组；旧站页面嵌在站内，不跳出去。</p></section>`,
   },
+  {
+    slug: 'v4-7', version: '4.7', date: '2026.11', title: '地址收口',
+    nav: ['首页', '学习', '代码', '阅读', '实验', '档案', '关于'],
+    body: `  <p class="lead">所有页面统一成带斜杠的地址，档案里的字体抽出来共用。</p>
+  <p>以前一半带斜杠一半不带，同一个页面对外有两个地址。这一版统一成目录形态，分享出去的链接不会再拐到别处。</p>
+  <section class="block"><h2>顺便瘦了</h2><p class="muted">档案里每个版本都各自带一份字体。抽到一处共用，几十个页面少下一堆重复文件。</p></section>`,
+  },
+  {
+    slug: 'v4-8', version: '4.8', date: '2026.11', title: '旧站点也能点',
+    nav: ['首页', '学习', '代码', '阅读', '实验', '档案', '关于'],
+    body: `  <p class="lead">以前每版只有一页，导航点不动；补成每版都有自己的几个页面。</p>
+  <p>点开一版旧站，能看到它的首页、学习、代码、阅读、实验、档案和关于。内容按描述重写，不是当年的原样。</p>
+  <section class="block"><h2>为什么补</h2><p class="muted">导航里的字摆着却点不了，看着像坏的。补完以后每一版都能往里走两层。</p></section>`,
+  },
+  {
+    slug: 'v4-9', version: '4.9', date: '2026.11', title: '按审查改了一轮',
+    nav: ['首页', '学习', '代码', '阅读', '实验', '档案', '关于'],
+    body: `  <p class="lead">键盘能画方框了，样式拆开加载，首页补了结构化数据。</p>
+  <ol class="fixlist"><li>实验页的画布用 Tab 能进去，回车也能画</li><li>样式表按页面拆开，不再一份全站加载</li><li>图片写上宽高，加载时不跳动</li><li>首页补 WebSite 与 Person 的结构化数据</li></ol>
+  <p class="muted">以上只列了前四条。审查建议共十几条，逐条改完又跑了一遍检查脚本。</p>`,
+  },
+  {
+    slug: 'v5-0', version: '5.0', date: '2026.12', title: '关于页那只眼睛',
+    nav: ['首页', '学习', '代码', '阅读', '实验', '档案', '关于'],
+    extraCss: `.eye-hint{font-family:ui-monospace,monospace;font-size:.8rem;color:${C.line};letter-spacing:.08em}`,
+    body: `  <p class="lead">眼睛挪到右上角，盯着光标看；边上裂了。</p>
+  <p>以前它躺在正文中间，一张规规矩矩的图版。现在贴着右上角的边，像有人从屏幕外面挤进来，还留着裂缝。</p>
+  <p class="eye-hint">光标移到哪，它就往哪看。</p>
+  <section class="block"><h2>档案一起搬</h2><p class="muted">时间轴补上了 4.7 到 5.0，最后一格是这一版。以后每改一次站，这里同步加一格。</p></section>`,
+  },
 ]
 
 const SHARED = join(DEST, '_shared')

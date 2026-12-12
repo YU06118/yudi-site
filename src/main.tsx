@@ -8,6 +8,7 @@ import './styles/tokens.css'
 import './styles/typography.css'
 import './styles/layout.css'
 import './styles/components.css'
+import './styles/knowledge.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

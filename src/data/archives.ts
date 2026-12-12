@@ -141,6 +141,26 @@ export const archives: ArchiveItem[] = [
     note: '二十六个版本都放进了档案页，一个域名装完。按版本记录复原，不是当年的原始文件。',
     entry: '/archive/v4-6/index.html', rebuilt: true,
   },
+  {
+    slug: 'v4-7', version: '4.7', date: '2026.11', title: '地址收口',
+    note: '所有页面统一成带斜杠的地址，档案里的字体抽出来共用。按版本记录复原，不是当年的原始文件。',
+    entry: '/archive/v4-7/index.html', rebuilt: true,
+  },
+  {
+    slug: 'v4-8', version: '4.8', date: '2026.11', title: '旧站点也能点',
+    note: '以前每版只有一页，导航点不动；补成每版都有自己的几个页面。按版本记录复原，不是当年的原始文件。',
+    entry: '/archive/v4-8/index.html', rebuilt: true,
+  },
+  {
+    slug: 'v4-9', version: '4.9', date: '2026.11', title: '按审查改了一轮',
+    note: '键盘能画方框了，样式拆开加载，首页补了结构化数据。按版本记录复原，不是当年的原始文件。',
+    entry: '/archive/v4-9/index.html', rebuilt: true,
+  },
+  {
+    slug: 'v5-0', version: '5.0', date: '2026.12', title: '关于页那只眼睛',
+    note: '眼睛挪到右上角，盯着光标看；边上裂了。按版本记录复原，不是当年的原始文件。',
+    entry: '/archive/v5-0/index.html', rebuilt: true,
+  },
 ]
 
 export function archiveForVersion(version: string): ArchiveItem | undefined {

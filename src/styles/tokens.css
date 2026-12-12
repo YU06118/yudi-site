@@ -1,4 +1,4 @@
-
+﻿
 @font-face {
   font-family: "Alegreya";
   font-style: normal;
@@ -45,6 +45,7 @@
   --brand-paper: #F6F4EF;
   --brand-mist: #9A9AA0;
   --brand-bronze: #9C8464;
+  --bronze: var(--brand-bronze);
 
 
   --font-serif: "Alegreya", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;

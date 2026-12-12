@@ -4,6 +4,7 @@ import { site } from '../data/site'
 import { Icon } from '../components/Icon'
 import { Figure } from '../components/Figure'
 import BustStage from '../components/BustStage'
+import { EyeIntrusion } from '../components/EyeIntrusion'
 
 const tools = [
   { name: 'VS Code', url: 'https://code.visualstudio.com/', note: '每天开得最多的软件；插件装了一堆，常用的没几个。' },
@@ -59,13 +60,15 @@ export default function About() {
 
 
   return (
-    <div className="container page">
+    <div className="about-shell">
+      <EyeIntrusion />
+
+      <div className="container page about-page">
       <header className="page-head">
-        <p className="label">08 / About</p>
+        <p className="label">09 / About</p>
         <h1 className="page-title">关于与联系</h1>
       </header>
 
-      {}
       <div className="container container--narrow prose about-body">
         <p>
           我是 {site.author}，{site.identity}。站名是“余地”。没什么典故，就是觉得事情别排太满。
@@ -127,6 +130,7 @@ export default function About() {
         <p className="about-archive">
           旧版都放在<Link to="/archive/">档案</Link>里。
         </p>
+      </div>
       </div>
     </div>
   )

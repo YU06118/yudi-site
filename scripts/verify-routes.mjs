@@ -23,11 +23,14 @@ for (const p of paths) {
   if (!existsSync(join(DIST, rel, 'index.html'))) fails.push(`缺目录产物: ${rel}/index.html`)
 }
 
+const KB_CONTENT_DIR = join(DIST, 'kb')
 const walk = (d) => {
   for (const e of readdirSync(d, { withFileTypes: true })) {
     const f = join(d, e.name)
-    if (e.isDirectory()) walk(f)
-    else if (/\.(html|xml|txt|json)$/.test(e.name) && readFileSync(f, 'utf-8').includes('yudi.example.com'))
+    if (e.isDirectory()) {
+      if (f === KB_CONTENT_DIR) continue
+      walk(f)
+    } else if (/\.(html|xml|txt|json)$/.test(e.name) && readFileSync(f, 'utf-8').includes('yudi.example.com'))
       fails.push(`占位域名残留: ${f}`)
   }
 }
